@@ -31,5 +31,6 @@ jobs:
         run: julia --threads=auto --color=yes --project=docs docs/make.jl
         env:
           JULIA_DEBUG: Documenter
+          GKSwstype: "100"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
