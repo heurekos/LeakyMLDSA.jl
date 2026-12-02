@@ -82,6 +82,21 @@ key_guess(result) == sigs.key
 
 For a more detailed guide, see the [documentation](https://heurekos.github.io/LeakyMLDSA.jl/ches-submission/stable/demo).
 
+## Source Layout
+
+The package entry point is [`src/LeakyMLDSA.jl`](src/LeakyMLDSA.jl), which includes the other source files:
+
+| File | Purpose |
+| --- | --- |
+| [`src/mldsa.jl`](src/mldsa.jl) | ML-DSA parameter sets, key and signature generation, leakage model |
+| [`src/utils.jl`](src/utils.jl) | Helper functions such as `n_inf_hint` |
+| [`src/misc.jl`](src/misc.jl) | Internal helpers for execution modes, integer types, partitioning, and progress logging |
+| [`src/attacks/attacks.jl`](src/attacks/attacks.jl) | Common attack and result interface |
+| [`src/attacks/nlp.jl`](src/attacks/nlp.jl) | Top-level `NLPAttack` driver |
+| [`src/attacks/nlp-continuous.jl`](src/attacks/nlp-continuous.jl) | Continuous optimization stage |
+| [`src/attacks/nlp-continuous-objectives.jl`](src/attacks/nlp-continuous-objectives.jl) | Continuous objective and penalty functions |
+| [`src/attacks/nlp-combinatorial.jl`](src/attacks/nlp-combinatorial.jl) | Combinatorial search stage |
+
 ## Documentation
 
 The package documentation is generated using [Documenter.jl](https://documenter.juliadocs.org/).
