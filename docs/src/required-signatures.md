@@ -11,9 +11,10 @@ We include these files merely to document the values shown in [Figure 10](https:
 ```@example required_signatures
 using DataFrames
 using JSON
+using LeakyMLDSA
 using PrettyTables
 
-function print_statistics(identifier; dir = joinpath(@__DIR__, "../../data"))
+function print_statistics(identifier; dir = joinpath(pkgdir(LeakyMLDSA), "data"))
     df = DataFrame(; lambda = Int[], p_err = Float64[], nsigs = Int[])
 
     for experiment in JSON.parsefile(joinpath(dir, "$(identifier).json"))
