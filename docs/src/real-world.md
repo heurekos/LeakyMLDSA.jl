@@ -145,8 +145,8 @@ function generate_real_signatures(algorithm::AbstractString, count::Int;
     end
 
     osslcmd = `$container env LD_LIBRARY_PATH=/work /work/apps/openssl`
-    keygencmd = `$osslcmd genpkey -algorithm $algorithm -out $keyfile`
-    signcmd = `$osslcmd pkeyutl -sign -inkey $keyfile -in $msgfile -out $sigfile`
+    keygencmd = `$osslcmd genpkey -algorithm $algorithm -pkeyopt hexseed:$("00"^32) -out $keyfile`
+    signcmd = `$osslcmd pkeyutl -sign -pkeyopt deterministic:1 -inkey $keyfile -in $msgfile -out $sigfile`
 
     cd(ossldir) do
         @info "generating key"
@@ -154,8 +154,8 @@ function generate_real_signatures(algorithm::AbstractString, count::Int;
 
         @info "generating signatures"
         (sigsio, leaksio) = (IOBuffer(), IOBuffer())
-        for _ in 1:count
-            write(msgfile, rand(UInt8, 32))
+        for index in 1:count
+            write(msgfile, string(index))
             write(leaksio, read(signcmd, String))
             write(sigsio, read(sigfile))
         end
