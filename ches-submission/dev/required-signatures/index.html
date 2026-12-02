@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Required Signatures · LeakyMLDSA.jl</title><meta name="title" content="Required Signatures · LeakyMLDSA.jl"/><meta property="og:title" content="Required Signatures · LeakyMLDSA.jl"/><meta property="twitter:title" content="Required Signatures · LeakyMLDSA.jl"/><meta name="description" content="Documentation for LeakyMLDSA.jl."/><meta property="og:description" content="Documentation for LeakyMLDSA.jl."/><meta property="twitter:description" content="Documentation for LeakyMLDSA.jl."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../"><img src="../assets/logo.svg" alt="LeakyMLDSA.jl logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../">LeakyMLDSA.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><span class="tocitem">Package</span><ul><li><a class="tocitem" href="../">Guide</a></li><li><a class="tocitem" href="../demo/">Demo</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../featured/">Featured</a></li><li><a class="tocitem" href="../real-world/">Real World</a></li><li><a class="tocitem" href="../high-noise/">High Noise</a></li><li><a class="tocitem" href="../lowest-bit-indices/">Lowest Bit Indices</a></li><li><a class="tocitem" href="../bp-comparison/">Belief Propagation</a></li><li class="is-active"><a class="tocitem" href>Required Signatures</a></li></ul></li><li><span class="tocitem">API Reference</span><ul><li><a class="tocitem" href="../api/">Public API</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Required Signatures</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Required Signatures</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/tree/ches-submission" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/blob/ches-submission/docs/src/required-signatures.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Required-Signatures"><a class="docs-heading-anchor" href="#Required-Signatures">Required Signatures</a><a id="Required-Signatures-1"></a><a class="docs-heading-anchor-permalink" href="#Required-Signatures" title="Permalink"></a></h1><p><em>Determination of the number of informative signatures required for key recovery using the NLP attack.</em></p><p>The data files <code>data/{exact,noisy}/{MLDSA44,MLDSA65,MLDSA87}.json</code> were generated using a beta version of this package. Since generating these files was computationally expensive, we did not regenerate them using the current version. We include these files merely to document the values shown in <a href="https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#figure.10">Figure 10</a> and <a href="https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#figure.11">Figure 11</a>, which the code below computes from these files.</p><h3 id="Helper-Functions"><a class="docs-heading-anchor" href="#Helper-Functions">Helper Functions</a><a id="Helper-Functions-1"></a><a class="docs-heading-anchor-permalink" href="#Helper-Functions" title="Permalink"></a></h3><pre><code class="language-julia hljs">using DataFrames
 using JSON
+using LeakyMLDSA
+using Plots
 using PrettyTables
 
-function print_statistics(identifier; dir = joinpath(@__DIR__, &quot;../../data&quot;))
+parameter_sets = [&quot;MLDSA44&quot;, &quot;MLDSA65&quot;, &quot;MLDSA87&quot;]
+
+function statistics(identifier; dir = joinpath(pkgdir(LeakyMLDSA), &quot;data&quot;))
     df = DataFrame(; lambda = Int[], p_err = Float64[], nsigs = Int[])
 
     for experiment in JSON.parsefile(joinpath(dir, &quot;$(identifier).json&quot;))
@@ -12,22 +16,58 @@ function print_statistics(identifier; dir = joinpath(@__DIR__, &quot;../../data&
             minimum(r[&quot;nsigs&quot;] for r in experiment[&quot;history&quot;] if r[&quot;success&quot;])))
     end
 
-    df = combine(groupby(df, [:lambda, :p_err]),
-        :nsigs =&gt; (v -&gt; sum(v) / length(v)),
-        :nsigs =&gt; minimum,
-        :nsigs =&gt; maximum)
+    return combine(groupby(df, [:lambda, :p_err]),
+        :nsigs =&gt; (v -&gt; sum(v) / length(v)) =&gt; :mean,
+        :nsigs =&gt; minimum =&gt; :min,
+        :nsigs =&gt; maximum =&gt; :max)
+end
 
+function print_statistics(df, title)
     println()
-    pretty_table(sort!(df, [:lambda, :p_err]);
-        title = identifier,
+    pretty_table(df;
+        title = title,
         column_labels = [&quot;λ&quot;, &quot;p_err&quot;, &quot;Average&quot;, &quot;Minimum&quot;, &quot;Maximum&quot;],
         formatters = [fmt__printf(&quot;%.2f&quot;, [2]), fmt__printf(&quot;%.0f&quot;, [3])],
         minimum_data_column_widths = [0, 0, 10, 10, 10],
         display_size = (-1, -1))
-end</code></pre><h3 id="Exact-Leakage"><a class="docs-heading-anchor" href="#Exact-Leakage">Exact Leakage</a><a id="Exact-Leakage-1"></a><a class="docs-heading-anchor-permalink" href="#Exact-Leakage" title="Permalink"></a></h3><p>Across 100 experiments per row, we obtain for the number of signatures required for key recovery:</p><pre><code class="language-julia hljs">for parameter_set in [&quot;MLDSA44&quot;, &quot;MLDSA65&quot;, &quot;MLDSA87&quot;]
-    print_statistics(&quot;exact/$(parameter_set)&quot;)
-end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">
-<span class="sgr1">                   exact/MLDSA44</span>
+end
+
+function plot_exact_statistics(df, title)
+    return plot(df.lambda, df.mean;
+        ribbon = (df.mean .- df.min, df.max .- df.mean),
+        yaxis = :log2, yticks = 2 .^ (9:3:30),
+        marker = :circle, label = false,
+        title = title, xlabel = &quot;λ&quot;, ylabel = &quot;signatures&quot;)
+end
+
+function plot_noisy_statistics(df, title)
+    p = plot(; yaxis = :log2, yticks = 2 .^ (9:3:30),
+        xticks = 0:0.1:0.5, xlabel = &quot;p_err&quot;, ylabel = &quot;signatures&quot;,
+        title = title, legend = :topleft)
+
+    for lambda in reverse(unique(df.lambda))
+        sub = df[df.lambda .== lambda, :]
+        plot!(p, sub.p_err, sub.mean;
+            ribbon = (sub.mean .- sub.min, sub.max .- sub.mean),
+            marker = :circle, label = &quot;λ = $lambda&quot;)
+    end
+
+    return p
+end
+
+function save_plots(plots, filename)
+    savefig(plot(plots...;
+        layout = (3, 1), size = (600, 900), margin = 5Plots.mm), filename)
+    return nothing
+end</code></pre><h3 id="Exact-Leakage"><a class="docs-heading-anchor" href="#Exact-Leakage">Exact Leakage</a><a id="Exact-Leakage-1"></a><a class="docs-heading-anchor-permalink" href="#Exact-Leakage" title="Permalink"></a></h3><p>Across 100 experiments per row, we obtain for the number of signatures required for key recovery:</p><pre><code class="language-julia hljs">plots = []
+for parameter_set in parameter_sets
+    df = statistics(&quot;exact/$(parameter_set)&quot;)
+    print_statistics(df, parameter_set)
+    push!(plots, plot_exact_statistics(df, parameter_set))
+end
+
+save_plots(plots, &quot;exact.svg&quot;)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">
+<span class="sgr1">                      MLDSA44</span>
 ┌───┬───────┬────────────┬────────────┬────────────┐
 │<span class="sgr1"> λ </span>│<span class="sgr1"> p_err </span>│<span class="sgr1">    Average </span>│<span class="sgr1">    Minimum </span>│<span class="sgr1">    Maximum </span>│
 ├───┼───────┼────────────┼────────────┼────────────┤
@@ -39,7 +79,7 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 │ 8 │  0.00 │       9317 │       7536 │      10876 │
 └───┴───────┴────────────┴────────────┴────────────┘
 
-<span class="sgr1">                   exact/MLDSA65</span>
+<span class="sgr1">                      MLDSA65</span>
 ┌───┬───────┬────────────┬────────────┬────────────┐
 │<span class="sgr1"> λ </span>│<span class="sgr1"> p_err </span>│<span class="sgr1">    Average </span>│<span class="sgr1">    Minimum </span>│<span class="sgr1">    Maximum </span>│
 ├───┼───────┼────────────┼────────────┼────────────┤
@@ -51,7 +91,7 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 │ 9 │  0.00 │      22745 │      18511 │      27378 │
 └───┴───────┴────────────┴────────────┴────────────┘
 
-<span class="sgr1">                   exact/MLDSA87</span>
+<span class="sgr1">                      MLDSA87</span>
 ┌───┬───────┬────────────┬────────────┬────────────┐
 │<span class="sgr1"> λ </span>│<span class="sgr1"> p_err </span>│<span class="sgr1">    Average </span>│<span class="sgr1">    Minimum </span>│<span class="sgr1">    Maximum </span>│
 ├───┼───────┼────────────┼────────────┼────────────┤
@@ -61,10 +101,15 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 │ 6 │  0.00 │       3204 │       2678 │       3781 │
 │ 7 │  0.00 │       6229 │       4793 │       7593 │
 │ 8 │  0.00 │      11865 │      10270 │      14026 │
-└───┴───────┴────────────┴────────────┴────────────┘</code></pre><h3 id="Noisy-Leakage"><a class="docs-heading-anchor" href="#Noisy-Leakage">Noisy Leakage</a><a id="Noisy-Leakage-1"></a><a class="docs-heading-anchor-permalink" href="#Noisy-Leakage" title="Permalink"></a></h3><p>Across 10 experiments per row, we obtain for the number of signatures required for key recovery:</p><pre><code class="language-julia hljs">for parameter_set in [&quot;MLDSA44&quot;, &quot;MLDSA65&quot;, &quot;MLDSA87&quot;]
-    print_statistics(&quot;noisy/$(parameter_set)&quot;)
-end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">
-<span class="sgr1">                   noisy/MLDSA44</span>
+└───┴───────┴────────────┴────────────┴────────────┘</code></pre><img src="../exact.svg" style="width: 100%; height: auto; margin-top: 5mm;"><h3 id="Noisy-Leakage"><a class="docs-heading-anchor" href="#Noisy-Leakage">Noisy Leakage</a><a id="Noisy-Leakage-1"></a><a class="docs-heading-anchor-permalink" href="#Noisy-Leakage" title="Permalink"></a></h3><p>Across 10 experiments per row, we obtain for the number of signatures required for key recovery:</p><pre><code class="language-julia hljs">plots = []
+for parameter_set in parameter_sets
+    df = statistics(&quot;noisy/$(parameter_set)&quot;)
+    print_statistics(df, parameter_set)
+    push!(plots, plot_noisy_statistics(df, parameter_set))
+end
+
+save_plots(plots, &quot;noisy.svg&quot;)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">
+<span class="sgr1">                      MLDSA44</span>
 ┌───┬───────┬────────────┬────────────┬────────────┐
 │<span class="sgr1"> λ </span>│<span class="sgr1"> p_err </span>│<span class="sgr1">    Average </span>│<span class="sgr1">    Minimum </span>│<span class="sgr1">    Maximum </span>│
 ├───┼───────┼────────────┼────────────┼────────────┤
@@ -120,7 +165,7 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 │ 8 │  0.45 │    1627585 │    1312181 │    2112519 │
 └───┴───────┴────────────┴────────────┴────────────┘
 
-<span class="sgr1">                   noisy/MLDSA65</span>
+<span class="sgr1">                      MLDSA65</span>
 ┌───┬───────┬────────────┬────────────┬────────────┐
 │<span class="sgr1"> λ </span>│<span class="sgr1"> p_err </span>│<span class="sgr1">    Average </span>│<span class="sgr1">    Minimum </span>│<span class="sgr1">    Maximum </span>│
 ├───┼───────┼────────────┼────────────┼────────────┤
@@ -176,7 +221,7 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 │ 9 │  0.45 │    3733541 │    3561631 │    4014365 │
 └───┴───────┴────────────┴────────────┴────────────┘
 
-<span class="sgr1">                   noisy/MLDSA87</span>
+<span class="sgr1">                      MLDSA87</span>
 ┌───┬───────┬────────────┬────────────┬────────────┐
 │<span class="sgr1"> λ </span>│<span class="sgr1"> p_err </span>│<span class="sgr1">    Average </span>│<span class="sgr1">    Minimum </span>│<span class="sgr1">    Maximum </span>│
 ├───┼───────┼────────────┼────────────┼────────────┤
@@ -230,4 +275,4 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 │ 8 │  0.35 │     215592 │     186818 │     243423 │
 │ 8 │  0.40 │     506021 │     468716 │     586910 │
 │ 8 │  0.45 │    2059477 │    1873169 │    2303324 │
-└───┴───────┴────────────┴────────────┴────────────┘</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../bp-comparison/">« Belief Propagation</a><a class="docs-footer-nextpage" href="../api/">Public API »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.19.0 on <span class="colophon-date" title="Friday 23 October 2026 16:04">Friday 23 October 2026</span>. Using Julia version 1.13.2.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+└───┴───────┴────────────┴────────────┴────────────┘</code></pre><img src="../noisy.svg" style="width: 100%; height: auto; margin-top: 5mm;"></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../bp-comparison/">« Belief Propagation</a><a class="docs-footer-nextpage" href="../api/">Public API »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.19.0 on <span class="colophon-date" title="Wednesday 2 December 2026 15:41">Wednesday 2 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
