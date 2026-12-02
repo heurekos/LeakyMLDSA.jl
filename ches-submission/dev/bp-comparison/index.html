@@ -1,48 +1,59 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Belief Propagation · LeakyMLDSA.jl</title><meta name="title" content="Belief Propagation · LeakyMLDSA.jl"/><meta property="og:title" content="Belief Propagation · LeakyMLDSA.jl"/><meta property="twitter:title" content="Belief Propagation · LeakyMLDSA.jl"/><meta name="description" content="Documentation for LeakyMLDSA.jl."/><meta property="og:description" content="Documentation for LeakyMLDSA.jl."/><meta property="twitter:description" content="Documentation for LeakyMLDSA.jl."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../"><img src="../assets/logo.svg" alt="LeakyMLDSA.jl logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../">LeakyMLDSA.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><span class="tocitem">Package</span><ul><li><a class="tocitem" href="../">Guide</a></li><li><a class="tocitem" href="../demo/">Demo</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../featured/">Featured</a></li><li><a class="tocitem" href="../real-world/">Real World</a></li><li><a class="tocitem" href="../high-noise/">High Noise</a></li><li><a class="tocitem" href="../lowest-bit-indices/">Lowest Bit Indices</a></li><li class="is-active"><a class="tocitem" href>Belief Propagation</a></li><li><a class="tocitem" href="../required-signatures/">Required Signatures</a></li></ul></li><li><span class="tocitem">API Reference</span><ul><li><a class="tocitem" href="../api/">Public API</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Belief Propagation</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Belief Propagation</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/tree/ches-submission" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/blob/ches-submission/docs/src/bp-comparison.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Belief-Propagation"><a class="docs-heading-anchor" href="#Belief-Propagation">Belief Propagation</a><a id="Belief-Propagation-1"></a><a class="docs-heading-anchor-permalink" href="#Belief-Propagation" title="Permalink"></a></h1><p><em>Comparison with the BP-based hint solver from <a href="https://eprint.iacr.org/2024/1211">IACR ePrint 2024/1211</a>.</em></p><p>See <a href="https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.33">Remark 33</a>.</p><p>This section assumes a Linux system with all prerequisites for building <a href="https://github.com/juliusjh/distribution_hints_solvers">juliusjh/distribution_hints_solvers</a> in place.</p><h3 id="Building-the-Hint-Solver"><a class="docs-heading-anchor" href="#Building-the-Hint-Solver">Building the Hint Solver</a><a id="Building-the-Hint-Solver-1"></a><a class="docs-heading-anchor-permalink" href="#Building-the-Hint-Solver" title="Permalink"></a></h3><p>We begin by building the hint solver for all required values of the build-time constant <code>SZ_MSG</code>, which must be set to <span>$2\eta + 1$</span> for the targeted parameter set.</p><pre><code class="language-julia hljs">function build_hint_solvers(sz_msgs::AbstractVector{Int};
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Belief Propagation · LeakyMLDSA.jl</title><meta name="title" content="Belief Propagation · LeakyMLDSA.jl"/><meta property="og:title" content="Belief Propagation · LeakyMLDSA.jl"/><meta property="twitter:title" content="Belief Propagation · LeakyMLDSA.jl"/><meta name="description" content="Documentation for LeakyMLDSA.jl."/><meta property="og:description" content="Documentation for LeakyMLDSA.jl."/><meta property="twitter:description" content="Documentation for LeakyMLDSA.jl."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../"><img src="../assets/logo.svg" alt="LeakyMLDSA.jl logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../">LeakyMLDSA.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><span class="tocitem">Package</span><ul><li><a class="tocitem" href="../">Guide</a></li><li><a class="tocitem" href="../demo/">Demo</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../featured/">Featured</a></li><li><a class="tocitem" href="../real-world/">Real World</a></li><li><a class="tocitem" href="../high-noise/">High Noise</a></li><li><a class="tocitem" href="../lowest-bit-indices/">Lowest Bit Indices</a></li><li class="is-active"><a class="tocitem" href>Belief Propagation</a></li><li><a class="tocitem" href="../required-signatures/">Required Signatures</a></li></ul></li><li><span class="tocitem">API Reference</span><ul><li><a class="tocitem" href="../api/">Public API</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Belief Propagation</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Belief Propagation</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/tree/ches-submission" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/blob/ches-submission/docs/src/bp-comparison.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Belief-Propagation"><a class="docs-heading-anchor" href="#Belief-Propagation">Belief Propagation</a><a id="Belief-Propagation-1"></a><a class="docs-heading-anchor-permalink" href="#Belief-Propagation" title="Permalink"></a></h1><p><em>Comparison with the BP-based hint solver from <a href="https://eprint.iacr.org/2024/1211">IACR ePrint 2024/1211</a>.</em></p><p>See <a href="https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.33">Remark 33</a>.</p><p>This section assumes Docker or Podman is installed. The <a href="https://github.com/juliusjh/distribution_hints_solvers">hint solver</a> is built and run in a container, so no Rust or Python installation is required on the host.</p><h3 id="Building-the-Hint-Solver"><a class="docs-heading-anchor" href="#Building-the-Hint-Solver">Building the Hint Solver</a><a id="Building-the-Hint-Solver-1"></a><a class="docs-heading-anchor-permalink" href="#Building-the-Hint-Solver" title="Permalink"></a></h3><p>We begin by building the hint solver for all required values of the build-time constant <code>SZ_MSG</code>, which must be set to <span>$2\eta + 1$</span> for the targeted parameter set.</p><pre><code class="language-julia hljs">function build_hint_solvers(sz_msgs::AbstractVector{Int};
     hsdir = mktempdir(),
     hsrepo = &quot;https://github.com/juliusjh/distribution_hints_solvers&quot;,
     hscommit = &quot;b21a406622e5e8d7deee437212bc9453e1e0695d&quot;,
+    container_runtime = something(Sys.which(&quot;docker&quot;), Sys.which(&quot;podman&quot;)),
+    container_image = &quot;ghcr.io/pyo3/maturin:v1.16.0&quot;,
 )
-    pybin = joinpath(hsdir, &quot;.venv&quot;, &quot;bin&quot;, &quot;python&quot;)
-    hscfg = joinpath(hsdir, &quot;src&quot;, &quot;constants.rs&quot;)
-    hslib = joinpath(hsdir, &quot;src&quot;, &quot;lib.rs&quot;)
-    hspkg = joinpath(hsdir, &quot;Cargo.toml&quot;)
+    hsdir = abspath(mkpath(hsdir))
+    shell = `$container_runtime run --rm --volume $hsdir:/io --workdir /io --entrypoint /bin/sh $container_image`
+    python = `$container_runtime run --rm --interactive --volume $hsdir:/io --env PYTHONPATH=/io/site-packages --entrypoint python3 $container_image`
+
+    build = &quot;&quot;&quot;
+        set -e
+        if [ ! -d .git ]; then
+            git config --global --add safe.directory /io
+            git clone $hsrepo .
+            git checkout $hscommit
+        fi
+        for sz in $(join(sz_msgs, &quot; &quot;)); do
+            sed -i -E &quot;s/SZ_MSG: usize = [0-9]+/SZ_MSG: usize = \$sz/&quot; src/constants.rs
+            sed -i -E &quot;s/hint_solver[0-9_]*/hint_solver_\$sz/g&quot; src/lib.rs Cargo.toml
+            maturin build --release --interpreter python3 --out /io/wheels
+        done
+        python3 -m pip install --target /io/site-packages --upgrade --no-deps --force-reinstall /io/wheels/*.whl
+        &quot;&quot;&quot;
 
     redirect_stdout(devnull) do; redirect_stderr(devnull) do
-        if !isdir(joinpath(hsdir, &quot;.git&quot;))
-            mkpath(hsdir)
-            cd(hsdir) do
-                run(`git clone $hsrepo .`)
-                run(`git checkout $hscommit`)
-                run(`python3 -m venv .venv`)
-                run(`$pybin -m pip install maturin`)
-            end
-        end
-
-        for sz in sz_msgs
-            hsso = joinpath(hsdir, &quot;target&quot;, &quot;release&quot;, &quot;libhint_solver_$sz.so&quot;)
-            if !isfile(hsso)
-                cd(hsdir) do
-                    write(hscfg, replace(read(hscfg, String),
-                        r&quot;SZ_MSG: usize = [0-9]+&quot; =&gt; &quot;SZ_MSG: usize = $sz&quot;))
-                    for path in (hslib, hspkg)
-                        write(path, replace(read(path, String),
-                            r&quot;hint_solver[0-9_]*&quot; =&gt; &quot;hint_solver_$sz&quot;))
-                    end
-                    run(addenv(`$pybin -m maturin develop --release`,
-                        &quot;PYO3_USE_ABI3_FORWARD_COMPATIBILITY&quot; =&gt; &quot;1&quot;))
-                end
-                @assert isfile(hsso)
-            end
-        end
+        run(`$shell -c $build`)
     end; end
 
-    return pybin
+    script = &quot;&quot;&quot;
+        import json
+        import sys
+        from importlib import import_module
+
+        request = json.load(sys.stdin)
+        rhs = [[tuple(v) for v in row] for row in request[&quot;rhs&quot;]]
+        bp = import_module(request[&quot;name&quot;]).PyBP(request[&quot;eqs&quot;], rhs)
+        bp.set_nthreads(request[&quot;threads&quot;])
+        for _ in range(request[&quot;iterations&quot;]):
+            bp.propagate()
+        json.dump(bp.get_results(), sys.stdout)
+        &quot;&quot;&quot;
+
+    return `$python -c $script`
 end
 
-ENV[&quot;JULIA_PYTHONCALL_EXE&quot;] = build_hint_solvers([2 * 2 + 1, 2 * 4 + 1])</code></pre><h3 id="Wrapping-the-Hint-Solver"><a class="docs-heading-anchor" href="#Wrapping-the-Hint-Solver">Wrapping the Hint Solver</a><a id="Wrapping-the-Hint-Solver-1"></a><a class="docs-heading-anchor-permalink" href="#Wrapping-the-Hint-Solver" title="Permalink"></a></h3><p>We then extend the <code>LeakyMLDSA</code> package by integrating the BP-based hint solver for key recovery.</p><pre><code class="language-julia hljs">using LeakyMLDSA
-using PythonCall
+bpcmd = build_hint_solvers([2 * 2 + 1, 2 * 4 + 1])</code></pre><h3 id="Wrapping-the-Hint-Solver"><a class="docs-heading-anchor" href="#Wrapping-the-Hint-Solver">Wrapping the Hint Solver</a><a id="Wrapping-the-Hint-Solver-1"></a><a class="docs-heading-anchor-permalink" href="#Wrapping-the-Hint-Solver" title="Permalink"></a></h3><p>We then extend the <code>LeakyMLDSA</code> package by integrating the BP-based hint solver for key recovery.</p><pre><code class="language-julia hljs">using LeakyMLDSA
+using JSON
+
+function run_hint_solver(bpcmd::Cmd, sz, eqs, rhs; threads, iterations)
+    request = (; name = &quot;hint_solver_$sz&quot;, eqs, rhs, threads, iterations)
+    output = read(pipeline(bpcmd; stdin = IOBuffer(JSON.json(request))), String)
+    return [Float64.(row) for row in JSON.parse(output)]
+end
 
 struct BPAttack{T} &lt;: LeakyMLDSA.Attack{T}
     sigs::Signatures{T}
@@ -79,13 +90,7 @@ function LeakyMLDSA.run_attack(attack::BPAttack)
             for s in -beta:beta]
     end
 
-    bp = pyimport(&quot;hint_solver_$(2eta + 1)&quot;).PyBP(eqs, rhs)
-    bp.set_nthreads(threads)
-    for _ in 1:iterations
-        bp.propagate()
-    end
-
-    results = pyconvert(Vector{Vector{Float64}}, bp.get_results())
+    results = run_hint_solver(bpcmd, 2eta + 1, eqs, rhs; threads, iterations)
     from_compl(v) = v &gt; eta ? v - 2eta - 1 : v
     guess = [from_compl(argmax(results[i]) - 1) for i in 1:n]
 
@@ -350,4 +355,4 @@ pretty_table(df; column_labels =
 │       MLDSA87 │   0.2 │ 8 │    3 │ 1573 │  45617 │  42471 │         -6.9 │
 │       MLDSA87 │   0.2 │ 8 │    4 │ 1573 │  40898 │  44044 │          7.7 │
 │       MLDSA87 │   0.2 │ 8 │    5 │ 1573 │  55055 │  50336 │         -8.6 │
-└───────────────┴───────┴───┴──────┴──────┴────────┴────────┴──────────────┘</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../lowest-bit-indices/">« Lowest Bit Indices</a><a class="docs-footer-nextpage" href="../required-signatures/">Required Signatures »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.19.0 on <span class="colophon-date" title="Wednesday 2 December 2026 15:41">Wednesday 2 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+└───────────────┴───────┴───┴──────┴──────┴────────┴────────┴──────────────┘</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../lowest-bit-indices/">« Lowest Bit Indices</a><a class="docs-footer-nextpage" href="../required-signatures/">Required Signatures »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.19.0 on <span class="colophon-date" title="Wednesday 2 December 2026 22:40">Wednesday 2 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
