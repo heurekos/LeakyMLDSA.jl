@@ -4,7 +4,8 @@
 
 See [Remark 33](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.33).
 
-This section assumes a Linux system with all prerequisites for building [juliusjh/distribution\_hints\_solvers](https://github.com/juliusjh/distribution_hints_solvers) in place.
+This section assumes Docker or Podman is installed.
+The [hint solver](https://github.com/juliusjh/distribution_hints_solvers) is built and run in a container, so no Rust or Python installation is required on the host.
 
 ### Building the Hint Solver
 
@@ -15,45 +16,50 @@ function build_hint_solvers(sz_msgs::AbstractVector{Int};
     hsdir = mktempdir(),
     hsrepo = "https://github.com/juliusjh/distribution_hints_solvers",
     hscommit = "b21a406622e5e8d7deee437212bc9453e1e0695d",
+    container_runtime = something(Sys.which("docker"), Sys.which("podman")),
+    container_image = "ghcr.io/pyo3/maturin:v1.16.0",
 )
-    pybin = joinpath(hsdir, ".venv", "bin", "python")
-    hscfg = joinpath(hsdir, "src", "constants.rs")
-    hslib = joinpath(hsdir, "src", "lib.rs")
-    hspkg = joinpath(hsdir, "Cargo.toml")
+    hsdir = abspath(mkpath(hsdir))
+    shell = `$container_runtime run --rm --volume $hsdir:/io --workdir /io --entrypoint /bin/sh $container_image`
+    python = `$container_runtime run --rm --interactive --volume $hsdir:/io --env PYTHONPATH=/io/site-packages --entrypoint python3 $container_image`
+
+    build = """
+        set -e
+        if [ ! -d .git ]; then
+            git config --global --add safe.directory /io
+            git clone $hsrepo .
+            git checkout $hscommit
+        fi
+        for sz in $(join(sz_msgs, " ")); do
+            sed -i -E "s/SZ_MSG: usize = [0-9]+/SZ_MSG: usize = \$sz/" src/constants.rs
+            sed -i -E "s/hint_solver[0-9_]*/hint_solver_\$sz/g" src/lib.rs Cargo.toml
+            maturin build --release --interpreter python3 --out /io/wheels
+        done
+        python3 -m pip install --target /io/site-packages --upgrade --no-deps --force-reinstall /io/wheels/*.whl
+        """
 
     redirect_stdout(devnull) do; redirect_stderr(devnull) do
-        if !isdir(joinpath(hsdir, ".git"))
-            mkpath(hsdir)
-            cd(hsdir) do
-                run(`git clone $hsrepo .`)
-                run(`git checkout $hscommit`)
-                run(`python3 -m venv .venv`)
-                run(`$pybin -m pip install maturin`)
-            end
-        end
-
-        for sz in sz_msgs
-            hsso = joinpath(hsdir, "target", "release", "libhint_solver_$sz.so")
-            if !isfile(hsso)
-                cd(hsdir) do
-                    write(hscfg, replace(read(hscfg, String),
-                        r"SZ_MSG: usize = [0-9]+" => "SZ_MSG: usize = $sz"))
-                    for path in (hslib, hspkg)
-                        write(path, replace(read(path, String),
-                            r"hint_solver[0-9_]*" => "hint_solver_$sz"))
-                    end
-                    run(addenv(`$pybin -m maturin develop --release`,
-                        "PYO3_USE_ABI3_FORWARD_COMPATIBILITY" => "1"))
-                end
-                @assert isfile(hsso)
-            end
-        end
+        run(`$shell -c $build`)
     end; end
 
-    return pybin
+    script = """
+        import json
+        import sys
+        from importlib import import_module
+
+        request = json.load(sys.stdin)
+        rhs = [[tuple(v) for v in row] for row in request["rhs"]]
+        bp = import_module(request["name"]).PyBP(request["eqs"], rhs)
+        bp.set_nthreads(request["threads"])
+        for _ in range(request["iterations"]):
+            bp.propagate()
+        json.dump(bp.get_results(), sys.stdout)
+        """
+
+    return `$python -c $script`
 end
 
-ENV["JULIA_PYTHONCALL_EXE"] = build_hint_solvers([2 * 2 + 1, 2 * 4 + 1])
+bpcmd = build_hint_solvers([2 * 2 + 1, 2 * 4 + 1])
 
 nothing # hide
 ```
@@ -64,7 +70,13 @@ We then extend the `LeakyMLDSA` package by integrating the BP-based hint solver 
 
 ```@example hint_solver
 using LeakyMLDSA
-using PythonCall
+using JSON
+
+function run_hint_solver(bpcmd::Cmd, sz, eqs, rhs; threads, iterations)
+    request = (; name = "hint_solver_$sz", eqs, rhs, threads, iterations)
+    output = read(pipeline(bpcmd; stdin = IOBuffer(JSON.json(request))), String)
+    return [Float64.(row) for row in JSON.parse(output)]
+end
 
 struct BPAttack{T} <: LeakyMLDSA.Attack{T}
     sigs::Signatures{T}
@@ -101,13 +113,7 @@ function LeakyMLDSA.run_attack(attack::BPAttack)
             for s in -beta:beta]
     end
 
-    bp = pyimport("hint_solver_$(2eta + 1)").PyBP(eqs, rhs)
-    bp.set_nthreads(threads)
-    for _ in 1:iterations
-        bp.propagate()
-    end
-
-    results = pyconvert(Vector{Vector{Float64}}, bp.get_results())
+    results = run_hint_solver(bpcmd, 2eta + 1, eqs, rhs; threads, iterations)
     from_compl(v) = v > eta ? v - 2eta - 1 : v
     guess = [from_compl(argmax(results[i]) - 1) for i in 1:n]
 
