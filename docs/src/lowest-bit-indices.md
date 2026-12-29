@@ -1,6 +1,6 @@
 # Lowest Bit Indices
 
-See [Remark 30](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.30).
+See [Remark 30](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#remark.30).
 
 Note that we don't set `initial_guess` in [`ContinuousNLPAttack`](@ref) and [`CombinatorialNLPAttack`](@ref), so the search always starts from the zero key.
 

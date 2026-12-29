@@ -41,7 +41,7 @@ mldsa = MLDSA44(; p_err = 0.0, lambda = 4)
 ### Signature Generation
 
 We then generate as many informative signatures with leakage as specified by [`n_inf_hint`](@ref), an exported function that estimates a number typically more than sufficient for key recovery.
-The estimate is based on the upper bound $n_\mathsf{inf,upper}$ (see [Figure 1](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#figure.1) and [Section 4.3](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#subsection.4.3)).
+The estimate is based on the upper bound $n_\mathsf{inf,upper}$ (see [Figure 1](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#figure.1) and [Section 4.3](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#subsection.4.3)).
  A seed is provided for reproducibility.
 
 ```@example demo

@@ -1,5 +1,5 @@
 # Values based on the upper bound n_{inf,upper} derived in Section 4.3 of
-# https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf,
+# https://tches.iacr.org/index.php/TCHES/article/view/13623/12912,
 # adjusted where necessary to match the experimental results.
 const N_INF_UPPER = Dict(
     (256, 2, 39) => Dict(

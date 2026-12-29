@@ -185,7 +185,7 @@ function generate_leaky_signature(mldsa::MLDSA, key::AbstractVector;
 
     while true
         # Sample z and c independently, then derive y.
-        # Per https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#lemma.35,
+        # Per Lemma 35 of https://tches.iacr.org/index.php/TCHES/article/view/13623/12912,
         # this yields the same distribution of (key, c, z, y) as in the problem definition.
 
         z = rand(rng, z_range)

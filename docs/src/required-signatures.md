@@ -4,7 +4,7 @@
 
 The data files `data/{exact,noisy}/{MLDSA44,MLDSA65,MLDSA87}.json` were generated using a beta version of this package.
 Since generating these files was computationally expensive, we did not regenerate them using the current version.
-We include these files merely to document the values shown in [Figure 10](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#figure.10) and [Figure 11](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#figure.11), which the code below computes from these files.
+We include these files merely to document the values shown in [Figure 10](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#figure.10) and [Figure 11](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#figure.11), which the code below computes from these files.
 
 ### Helper Functions
 

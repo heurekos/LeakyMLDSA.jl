@@ -7,7 +7,7 @@ OpenSSL is built and run in a container, so no additional build prerequisites ar
 
 ### Helper Functions
 
-We begin by defining a function `load_signature` that, for indices $i \in \{1,\dotsc,\ell\}$ and $j \in \{1,\dotsc,256\}$, extracts from an ML-DSA signature a simplified signature $(c, z) \in \{-1,0,1\}^{256} \times (-\gamma+\beta,\gamma-\beta)$. For further details, see [Section 3.2](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#subsection.3.2) and the [ML-DSA specification](https://doi.org/10.6028/NIST.FIPS.204).
+We begin by defining a function `load_signature` that, for indices $i \in \{1,\dotsc,\ell\}$ and $j \in \{1,\dotsc,256\}$, extracts from an ML-DSA signature a simplified signature $(c, z) \in \{-1,0,1\}^{256} \times (-\gamma+\beta,\gamma-\beta)$. For further details, see [Section 3.2](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#subsection.3.2) and the [ML-DSA specification](https://doi.org/10.6028/NIST.FIPS.204).
 
 ```@example real_world
 using LeakyMLDSA

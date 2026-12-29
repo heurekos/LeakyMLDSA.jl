@@ -1,6 +1,6 @@
 # High Noise
 
-See [Remark 32](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.32).
+See [Remark 32](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#remark.32).
 
 ```@example high_noise
 using LeakyMLDSA

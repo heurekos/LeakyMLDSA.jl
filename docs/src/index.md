@@ -1,10 +1,10 @@
 # Guide
 
-This Julia package provides the NLP attack described in [Section 6](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#section.6) of the paper
+This Julia package provides the NLP attack described in [Section 6](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#section.6) of the paper
 
 > Kaveh Bashiri, Jan Geuenich, and Johannes Mittmann.
-> [Exploiting noisy single-bit leakage in ML-DSA](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf).
-> [*IACR Transactions on Cryptographic Hardware and Embedded Systems*, 2027(1)](), xxx–xxx.
+> [Exploiting noisy single-bit leakage in ML-DSA](https://tches.iacr.org/index.php/TCHES/article/view/13623/12912).
+> [*IACR Transactions on Cryptographic Hardware and Embedded Systems*, 2027(1)](), 1185–1225.
 
 ## Installation
 

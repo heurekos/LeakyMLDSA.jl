@@ -2,7 +2,7 @@
 
 *Comparison with the BP-based hint solver from [IACR ePrint 2024/1211](https://eprint.iacr.org/2024/1211).*
 
-See [Remark 33](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.33).
+See [Remark 33](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#remark.33).
 
 This section assumes Docker or Podman is installed.
 The [hint solver](https://github.com/juliusjh/distribution_hints_solvers) is built and run in a container, so no Rust or Python installation is required on the host.

@@ -1,6 +1,6 @@
 # Featured
 
-See [Remark 30](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.30) and [Remark 31](https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.31).
+See [Remark 30](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#remark.30) and [Remark 31](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#remark.31).
 
 In the following examples, key recovery is typically possible with the provided number of signatures `n_inf`.
 However, `n_inf` is neither optimized to be minimal nor guaranteed to suffice for every `seed`.
