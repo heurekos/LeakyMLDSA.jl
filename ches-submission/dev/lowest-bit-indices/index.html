@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Lowest Bit Indices · LeakyMLDSA.jl</title><meta name="title" content="Lowest Bit Indices · LeakyMLDSA.jl"/><meta property="og:title" content="Lowest Bit Indices · LeakyMLDSA.jl"/><meta property="twitter:title" content="Lowest Bit Indices · LeakyMLDSA.jl"/><meta name="description" content="Documentation for LeakyMLDSA.jl."/><meta property="og:description" content="Documentation for LeakyMLDSA.jl."/><meta property="twitter:description" content="Documentation for LeakyMLDSA.jl."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../"><img src="../assets/logo.svg" alt="LeakyMLDSA.jl logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../">LeakyMLDSA.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><span class="tocitem">Package</span><ul><li><a class="tocitem" href="../">Guide</a></li><li><a class="tocitem" href="../demo/">Demo</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../featured/">Featured</a></li><li><a class="tocitem" href="../real-world/">Real World</a></li><li><a class="tocitem" href="../high-noise/">High Noise</a></li><li class="is-active"><a class="tocitem" href>Lowest Bit Indices</a></li><li><a class="tocitem" href="../bp-comparison/">Belief Propagation</a></li><li><a class="tocitem" href="../required-signatures/">Required Signatures</a></li></ul></li><li><span class="tocitem">API Reference</span><ul><li><a class="tocitem" href="../api/">Public API</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Lowest Bit Indices</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Lowest Bit Indices</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/tree/ches-submission" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/blob/ches-submission/docs/src/lowest-bit-indices.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Lowest-Bit-Indices"><a class="docs-heading-anchor" href="#Lowest-Bit-Indices">Lowest Bit Indices</a><a id="Lowest-Bit-Indices-1"></a><a class="docs-heading-anchor-permalink" href="#Lowest-Bit-Indices" title="Permalink"></a></h1><p>See <a href="https://heurekos.github.io/LeakyMLDSA.jl/tches2027_1-paper208.pdf#remark.30">Remark 30</a>.</p><p>Note that we don&#39;t set <code>initial_guess</code> in <a href="../api/#LeakyMLDSA.ContinuousNLPAttack"><code>ContinuousNLPAttack</code></a> and <a href="../api/#LeakyMLDSA.CombinatorialNLPAttack"><code>CombinatorialNLPAttack</code></a>, so the search always starts from the zero key.</p><pre><code class="language-julia hljs">using LeakyMLDSA
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Lowest Bit Indices · LeakyMLDSA.jl</title><meta name="title" content="Lowest Bit Indices · LeakyMLDSA.jl"/><meta property="og:title" content="Lowest Bit Indices · LeakyMLDSA.jl"/><meta property="twitter:title" content="Lowest Bit Indices · LeakyMLDSA.jl"/><meta name="description" content="Documentation for LeakyMLDSA.jl."/><meta property="og:description" content="Documentation for LeakyMLDSA.jl."/><meta property="twitter:description" content="Documentation for LeakyMLDSA.jl."/><script data-outdated-warner src="../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL=".."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../assets/documenter.js"></script><script src="../search_index.js"></script><script src="../siteinfo.js"></script><script src="../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><a class="docs-logo" href="../"><img src="../assets/logo.svg" alt="LeakyMLDSA.jl logo"/></a><div class="docs-package-name"><span class="docs-autofit"><a href="../">LeakyMLDSA.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><span class="tocitem">Package</span><ul><li><a class="tocitem" href="../">Guide</a></li><li><a class="tocitem" href="../demo/">Demo</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../featured/">Featured</a></li><li><a class="tocitem" href="../real-world/">Real World</a></li><li><a class="tocitem" href="../high-noise/">High Noise</a></li><li class="is-active"><a class="tocitem" href>Lowest Bit Indices</a></li><li><a class="tocitem" href="../bp-comparison/">Belief Propagation</a></li><li><a class="tocitem" href="../required-signatures/">Required Signatures</a></li></ul></li><li><span class="tocitem">API Reference</span><ul><li><a class="tocitem" href="../api/">Public API</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Lowest Bit Indices</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Lowest Bit Indices</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/tree/ches-submission" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/heurekos/LeakyMLDSA.jl/blob/ches-submission/docs/src/lowest-bit-indices.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Lowest-Bit-Indices"><a class="docs-heading-anchor" href="#Lowest-Bit-Indices">Lowest Bit Indices</a><a id="Lowest-Bit-Indices-1"></a><a class="docs-heading-anchor-permalink" href="#Lowest-Bit-Indices" title="Permalink"></a></h1><p>See <a href="https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#remark.30">Remark 30</a>.</p><p>Note that we don&#39;t set <code>initial_guess</code> in <a href="../api/#LeakyMLDSA.ContinuousNLPAttack"><code>ContinuousNLPAttack</code></a> and <a href="../api/#LeakyMLDSA.CombinatorialNLPAttack"><code>CombinatorialNLPAttack</code></a>, so the search always starts from the zero key.</p><pre><code class="language-julia hljs">using LeakyMLDSA
 
 for (MLDSAParameterSet, lambda, n_inf) in [
     (MLDSA44, 3, 1_000_000),
@@ -27,112 +27,112 @@ end</code></pre><pre class="documenter-example-output"><code class="nohighlight 
 <span class="sgr36"><span class="sgr1">└ </span></span>  n_inf = 1000000
 Iter     Function value   Gradient norm
      0     3.785503e+05     1.942127e+02
- * time: 2.7894973754882812e-5
+ * time: 3.0994415283203125e-5
      1     3.777756e+05     2.383386e+02
- * time: 0.1697850227355957
+ * time: 0.27747392654418945
      2     3.742490e+05     1.329181e+02
- * time: 0.20190691947937012
+ * time: 0.33350610733032227
      3     3.734080e+05     2.059924e+02
- * time: 0.23342084884643555
+ * time: 0.39009904861450195
      4     3.716482e+05     1.434936e+02
- * time: 0.266650915145874
+ * time: 0.44651103019714355
      5     3.643123e+05     8.592979e+02
- * time: 0.4602630138397217
+ * time: 0.7831189632415771
      6     3.573490e+05     1.315108e+03
- * time: 0.4916059970855713
+ * time: 0.8385269641876221
      7     3.371799e+05     2.113091e+03
- * time: 0.6052448749542236
+ * time: 1.005147933959961
      8     2.471435e+05     5.111106e+03
- * time: 0.6379029750823975
-     9     2.243004e+05     5.565545e+03
- * time: 0.9356029033660889
-    10     1.893257e+05     5.008664e+03
- * time: 1.0321910381317139
-    11     1.222605e+05     4.451567e+03
- * time: 1.1288740634918213
-    12     6.741582e+04     3.036311e+03
- * time: 1.1598060131072998
-    13     6.198096e+04     2.843757e+03
- * time: 1.286294937133789
-    14     4.888025e+04     1.214942e+03
- * time: 1.34922194480896
-    15     4.676181e+04     8.955418e+02
- * time: 1.3810310363769531
-    16     4.579211e+04     3.779198e+02
- * time: 1.4130799770355225
-    17     4.560868e+04     1.288820e+02
- * time: 1.476848840713501
-    18     4.559083e+04     3.172082e+01
- * time: 1.5087778568267822
-    19     4.558985e+04     2.643953e+01
- * time: 1.5415818691253662
-    20     4.558912e+04     4.324356e+00
- * time: 1.579206943511963
-    21     4.558910e+04     1.384514e-01
- * time: 1.615851879119873
-    22     4.558910e+04     7.419628e-03
- * time: 1.6474530696868896
-    23     4.558910e+04     4.330825e-04
- * time: 1.6786260604858398
-    24     4.558910e+04     1.057033e-05
- * time: 1.7126998901367188
-    25     4.558910e+04     2.222025e-07
- * time: 1.7440738677978516
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>succeeded in 1.795422164 s
+ * time: 1.0601489543914795
+     9     2.243425e+05     5.563001e+03
+ * time: 1.5686540603637695
+    10     1.893015e+05     5.007048e+03
+ * time: 1.7343180179595947
+    11     1.223533e+05     4.458844e+03
+ * time: 1.9019191265106201
+    12     6.736917e+04     3.032746e+03
+ * time: 1.9581780433654785
+    13     6.192821e+04     2.842324e+03
+ * time: 2.173988103866577
+    14     4.887049e+04     1.217068e+03
+ * time: 2.2810399532318115
+    15     4.676487e+04     8.967436e+02
+ * time: 2.3357999324798584
+    16     4.579454e+04     3.806914e+02
+ * time: 2.3888189792633057
+    17     4.560889e+04     1.295046e+02
+ * time: 2.494749069213867
+    18     4.559085e+04     3.203606e+01
+ * time: 2.5480711460113525
+    19     4.558986e+04     2.661637e+01
+ * time: 2.6019959449768066
+    20     4.558912e+04     4.370146e+00
+ * time: 2.6551101207733154
+    21     4.558910e+04     1.405634e-01
+ * time: 2.7112181186676025
+    22     4.558910e+04     7.444809e-03
+ * time: 2.7698140144348145
+    23     4.558910e+04     4.292542e-04
+ * time: 2.825698137283325
+    24     4.558910e+04     1.061988e-05
+ * time: 2.8805460929870605
+    25     4.558910e+04     2.253448e-07
+ * time: 2.936326026916504
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>succeeded in 3.008097466 s
 <span class="sgr36"><span class="sgr1">┌ Info: </span></span>running attack
 <span class="sgr36"><span class="sgr1">│ </span></span>  lambda = 4
 <span class="sgr36"><span class="sgr1">└ </span></span>  n_inf = 2000000
 Iter     Function value   Gradient norm
      0     8.728026e+05     2.454159e+02
- * time: 3.314018249511719e-5
+ * time: 3.218650817871094e-5
      1     8.706987e+05     2.439774e+02
- * time: 0.556251049041748
+ * time: 0.7095601558685303
      2     8.636639e+05     2.829754e+02
- * time: 0.6329550743103027
+ * time: 0.8084111213684082
      3     8.472084e+05     9.480806e+02
- * time: 0.7081871032714844
+ * time: 0.9308300018310547
      4     8.438240e+05     1.183630e+03
- * time: 1.009078025817871
+ * time: 1.338625192642212
      5     7.900820e+05     2.801979e+03
- * time: 1.2470271587371826
+ * time: 1.6447780132293701
      6     7.262217e+05     4.513533e+03
- * time: 1.478835105895996
+ * time: 1.9550960063934326
      7     6.381509e+05     5.895085e+03
- * time: 1.8640830516815186
+ * time: 2.4776501655578613
      8     3.309256e+05     1.071337e+04
- * time: 1.9412260055541992
+ * time: 2.577942132949829
      9     2.639008e+05     1.045730e+04
- * time: 2.2737810611724854
+ * time: 2.9841361045837402
     10     2.103994e+05     6.604192e+03
- * time: 2.594974994659424
+ * time: 3.4016380310058594
     11     1.186914e+05     7.231662e+03
- * time: 2.6739370822906494
+ * time: 3.502613067626953
     12     5.885637e+04     3.149091e+03
- * time: 2.751950979232788
+ * time: 3.6060571670532227
     13     4.811441e+04     1.685480e+03
- * time: 2.9082260131835938
+ * time: 3.8129520416259766
     14     4.586941e+04     4.326889e+02
- * time: 3.064110040664673
+ * time: 4.012404203414917
     15     4.562137e+04     1.439402e+02
- * time: 3.2255070209503174
+ * time: 4.224420070648193
     16     4.560656e+04     3.897597e+01
- * time: 3.306286096572876
+ * time: 4.3259360790252686
     17     4.560589e+04     3.276048e+01
- * time: 3.385215997695923
+ * time: 4.423918008804321
     18     4.560466e+04     6.866309e+00
- * time: 3.4667179584503174
+ * time: 4.525108098983765
     19     4.560461e+04     1.083069e+00
- * time: 3.545560121536255
+ * time: 4.628812074661255
     20     4.560461e+04     3.700624e-02
- * time: 3.623044967651367
+ * time: 4.728973150253296
     21     4.560461e+04     8.935692e-04
- * time: 3.6998119354248047
+ * time: 4.828526020050049
     22     4.560461e+04     1.939931e-05
- * time: 3.7740700244903564
+ * time: 4.927403211593628
     23     4.560461e+04     1.049734e-06
- * time: 3.8498430252075195
-    24     4.560461e+04     1.912088e-08
- * time: 3.9285950660705566
-    25     4.560461e+04     3.680518e-10
- * time: 4.00443696975708
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>succeeded in 4.081738304 s</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../high-noise/">« High Noise</a><a class="docs-footer-nextpage" href="../bp-comparison/">Belief Propagation »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.19.0 on <span class="colophon-date" title="Wednesday 2 December 2026 22:40">Wednesday 2 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+ * time: 5.027958154678345
+    24     4.560461e+04     1.912087e-08
+ * time: 5.128357172012329
+    25     4.560461e+04     3.681975e-10
+ * time: 5.248100996017456
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>succeeded in 5.348819742 s</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../high-noise/">« High Noise</a><a class="docs-footer-nextpage" href="../bp-comparison/">Belief Propagation »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.19.0 on <span class="colophon-date" title="Tuesday 29 December 2026 22:40">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
