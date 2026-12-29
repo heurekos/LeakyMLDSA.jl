@@ -3,7 +3,7 @@ using LeakyMLDSA
 
 const sitename = "LeakyMLDSA.jl"
 const remote = Documenter.Remotes.GitHub("heurekos", "LeakyMLDSA.jl")
-const branch = "ches-submission"
+const branch = "main"
 const remotes = Dict(dirname(@__DIR__) => (remote, branch))
 const repo = "github.com/$(remote.user)/$(remote.repo)"
 const format = Documenter.HTML(;
@@ -39,5 +39,5 @@ end
 makedocs(; sitename, remotes, format, pages, pagesonly = true)
 
 if get(ENV, "GITHUB_ACTIONS", nothing) == "true"
-    deploydocs(; repo, devbranch = branch, dirname = branch)
+    deploydocs(; repo, devbranch = branch)
 end

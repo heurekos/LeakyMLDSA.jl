@@ -3,8 +3,8 @@
 # LeakyMLDSA.jl
 
 [![License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat)](LICENSE)
-[![Documentation (stable)](https://img.shields.io/badge/docs-stable-blue.svg)](https://heurekos.github.io/LeakyMLDSA.jl/ches-submission/stable)
-[![Documentation (dev)](https://img.shields.io/badge/docs-dev-blue.svg)](https://heurekos.github.io/LeakyMLDSA.jl/ches-submission/dev)
+[![Documentation (stable)](https://img.shields.io/badge/docs-stable-blue.svg)](https://heurekos.github.io/LeakyMLDSA.jl/stable)
+[![Documentation (dev)](https://img.shields.io/badge/docs-dev-blue.svg)](https://heurekos.github.io/LeakyMLDSA.jl/dev)
 [![Aqua QA](https://juliatesting.github.io/Aqua.jl/dev/assets/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 
 This repository contains the Julia implementation of the NLP attack described in [Section 6](https://tches.iacr.org/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Ftches.iacr.org%2Findex.php%2FTCHES%2Farticle%2Fdownload%2F13623%2F12912%2F18921#section.6) of the paper
@@ -13,7 +13,7 @@ This repository contains the Julia implementation of the NLP attack described in
 > [Exploiting noisy single-bit leakage in ML-DSA](https://tches.iacr.org/index.php/TCHES/article/view/13623/12912/18921/18921).
 > [*IACR Transactions on Cryptographic Hardware and Embedded Systems*](https://tches.iacr.org/index.php/TCHES/), 2027(1), 1185–1225.
 
-Examples demonstrating how to use the package can be found in the [documentation](https://heurekos.github.io/LeakyMLDSA.jl/ches-submission).
+Examples demonstrating how to use the package can be found in the [documentation](https://heurekos.github.io/LeakyMLDSA.jl).
 
 ## Requirements
 
@@ -37,10 +37,7 @@ To install the package directly from GitHub, run the following in the Julia REPL
 
 ```julia
 julia> using Pkg
-julia> Pkg.add(;
-    url = "https://github.com/heurekos/LeakyMLDSA.jl.git",
-    rev = "ches-submission",
-)
+julia> Pkg.add(; url = "https://github.com/heurekos/LeakyMLDSA.jl.git")
 ```
 
 ### Option 2: Install from a Local Folder
@@ -80,7 +77,7 @@ result = run_attack(NLPAttack(sigs; timeout = 60))
 key_guess(result) == sigs.key
 ```
 
-For a more detailed guide, see the [documentation](https://heurekos.github.io/LeakyMLDSA.jl/ches-submission/stable/demo).
+For a more detailed guide, see the [documentation](https://heurekos.github.io/LeakyMLDSA.jl/stable/demo).
 
 ## Source Layout
 
@@ -105,7 +102,7 @@ Specific references are given on the individual documentation pages.
 
 ### Build on GitHub
 
-It is automatically built and deployed using [GitHub Actions](https://docs.github.com/en/actions) whenever changes are pushed to the `ches-submission` branch.
+It is automatically built and deployed using [GitHub Actions](https://docs.github.com/en/actions) whenever changes are pushed to the `main` branch.
 
 Because the documentation includes computationally intensive examples and comparisons, the build takes approximately two hours to complete on GitHub.
 

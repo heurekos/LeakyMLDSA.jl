@@ -12,10 +12,7 @@ Once Julia is [installed](https://julialang.org/install/), the package can be ad
 
 ```julia
 julia> using Pkg
-julia> Pkg.develop(;
-    url = "https://github.com/heurekos/LeakyMLDSA.jl.git",
-    rev = "ches-submission",
-)
+julia> Pkg.develop(; url = "https://github.com/heurekos/LeakyMLDSA.jl.git")
 ```
 
 This installs the package in development mode, cloning from the GitHub repository.
