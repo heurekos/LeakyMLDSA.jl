@@ -29,7 +29,7 @@ The larger experiments, which are skipped when not enough memory is available, w
 ## Installation
 
 First, ensure that Julia is [installed](https://julialang.org/install/) on your system.
-The package was last tested with Julia 1.13.2.
+The package was last tested with Julia 1.13.6.
 
 ### Option 1: Install Directly from GitHub
 
